@@ -1,4 +1,4 @@
-## Clojure with Leiningen
+## Clojure (Leiningen)
 
 You can use Drip with [Leiningen](https://github.com/technomancy/leiningen) to
 make tasks faster. For now, you'll need to install Drip and then check out the
