@@ -1,0 +1,11 @@
+## Clojure with Leiningen
+
+You can use Drip with [Leiningen](https://github.com/technomancy/leiningen) to
+make tasks faster. For now, you'll need to install Drip and then check out the
+`drip` branch of Leiningen. Then add the following to your `~/.lein/leinrc`
+file:
+
+    LEIN_JAVA_CMD=drip
+
+Leiningen support for Drip is still experimental, so please report any problems
+you have in #flatland on freenode.
