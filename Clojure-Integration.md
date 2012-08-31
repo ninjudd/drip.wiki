@@ -1,5 +1,3 @@
-Here's how to integrate Drip with your favorite JVM languages. If your language of choice is missing, please add it. If you need help getting it working, join us in [#flatland](irc://irc.freenode.net/#flatland) on IRC.
-
 ## Clojure &mdash; Leiningen
 
 You can use Drip with [Leiningen](https://github.com/technomancy/leiningen) to
