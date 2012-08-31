@@ -7,7 +7,7 @@ make tasks faster. For now, you'll need to install Drip and then check out the
 `drip` branch of Leiningen. Then add the following to your `~/.lein/leinrc`
 file:
 
-    LEIN_JAVA_CMD=${LEIN_JAVA_CMD-drip}
+    ${LEIN_JAVA_CMD=drip}
 
 If you want to temporarily disable or bypass Drip, you can set LEIN_JAVA_CMD 
 back to java in your shell.
