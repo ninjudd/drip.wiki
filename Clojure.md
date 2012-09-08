@@ -1,4 +1,4 @@
-To test drip out with Clojure, first you need to download a Clojure jar:
+To use drip with Clojure, first you need to download a Clojure jar:
 
     curl http://repo1.maven.org/maven2/org/clojure/clojure/1.4.0/clojure-1.4.0.jar > clojure.jar
 
