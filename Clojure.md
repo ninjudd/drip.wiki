@@ -1,4 +1,4 @@
-To use drip with Clojure, first you need to download a Clojure jar:
+To use Drip with Clojure, first you need to download a Clojure jar:
 
     curl http://repo1.maven.org/maven2/org/clojure/clojure/1.4.0/clojure-1.4.0.jar > clojure.jar
 
@@ -13,7 +13,6 @@ Or start a nice Clojure repl quickly with:
 ## Performance
 
 Drip provides a significant speed boost when starting Clojure from the command line.
-Here's an example run:
 
     $ drip kill
     $ time drip -cp clojure.jar clojure.main -e '(* 6 6)' # 36    
