@@ -10,7 +10,10 @@ Or start a nice Clojure repl quickly with:
 
     rlwrap -a,, -pBlue drip -cp clojure.jar clojure.main
 
-Drip provides a significant speed boost. Here's an example run:
+## Performance
+
+Drip provides a significant speed boost when starting Clojure from the command line.
+Here's an example run:
 
     $ drip kill
     $ time drip -cp clojure.jar clojure.main -e '(* 6 6)' # 36    
