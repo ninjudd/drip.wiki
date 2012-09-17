@@ -5,3 +5,4 @@ Here's how to integrate Drip with your favorite JVM languages. If your language 
 - [Clojure](wiki/Clojure)
 - [Scala](wiki/Scala)
 - [JRuby](wiki/JRuby)
+- [Maven](wiki/Maven)
