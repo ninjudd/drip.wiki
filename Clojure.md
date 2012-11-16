@@ -10,9 +10,7 @@ Or start a nice Clojure repl quickly with:
 
     rlwrap -a,, -pBlue drip -cp clojure.jar clojure.main
 
-## Use with a packaged (standalone) jar...
-
-... is easy.  Example:
+Use with a packaged (standalone) jar is easy.  Example:
 
     drip -jar myproject-1.0.0-SNAPSHOT-standalone.jar
     
