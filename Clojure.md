@@ -39,3 +39,5 @@ If you want to temporarily disable or bypass Drip, you can change LEIN_JAVA_CMD
 for a single command:
 
     LEIN_JAVA_CMD= lein test
+
+Note: Drip doesn't work with Leiningen-2.0.0-preview10. You need to [build](https://github.com/technomancy/leiningen#building) the latest snapshot version to use with drip.
