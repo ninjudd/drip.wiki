@@ -25,7 +25,7 @@ Now you can run code like this:
 JRuby starts up quite a bit faster with Drip.
 
     $ drip kill
-    $ time drip -cp jruby.jar org.jruby.Main -e 'puts 8 * 8' # 64
+    $ time java -cp jruby.jar org.jruby.Main -e 'puts 8 * 8' # 64
     real    0m1.637s
     user    0m1.950s
     sys     0m0.116s
