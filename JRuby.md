@@ -16,6 +16,10 @@ Just set the JAVACMD environment variable:
 
     export JAVACMD=drip
 
+Or provide a path if drip is not on your PATH:
+
+    export JAVACMD=~/bin/drip
+
 Now you can run code like this:
 
     bin/jruby -e 'puts 9 * 9'
