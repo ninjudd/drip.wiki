@@ -14,7 +14,7 @@ Drip also works with the `jruby` launcher:
 
 Just set the JAVACMD environment variable:
 
-    export JAVACMD=drip
+    export JAVACMD=$(which drip)
 
 Or provide a path if drip is not on your PATH:
 
