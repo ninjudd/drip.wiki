@@ -1,16 +1,6 @@
-To use Drip with JRuby, first you need to download a JRuby jar:
+##Using Drip with a [Standard Installed JRuby](http://jruby.org/getting-started)
 
-    curl http://jruby.org.s3.amazonaws.com/downloads/1.6.7.2/jruby-complete-1.6.7.2.jar > jruby.jar
-
-Then you can run some code like this:
-
-    drip -cp jruby.jar org.jruby.Main -e 'puts 8 * 8'
-
-Drip also works with the `jruby` launcher:
-
-    curl http://jruby.org.s3.amazonaws.com/downloads/1.6.7.2/jruby-bin-1.6.7.2.tar.gz > jruby-1.6.7.2.tgz
-    tar xzf jruby-1.6.7.2.tgz
-    cd jruby-1.6.7.2
+JRuby's standard launcher honors the JAVACMD environment variable to locate the main Java command.  When we set this environment variable to drip JRuby will automatically use drip (instead of the standard java command). 
 
 Just set the JAVACMD environment variable:
 
@@ -20,32 +10,70 @@ Or provide a path if drip is not on your PATH:
 
     export JAVACMD=~/bin/drip
 
+
+In JRuby 1.7.1 a custom drip initial class was created [org.jruby.main.DripMain](https://github.com/jruby/jruby/blob/master/src/org/jruby/main/DripMain.java).  This can be defaulted using the DRIP_INIT_CLASS environment variable.
+
+Set the DRIP_INIT_CLASS environment variable:
+
+    export DRIP_INIT_CLASS=org.jruby.main.DripMain
+
 Now you can run code like this:
 
     bin/jruby -e 'puts 9 * 9'
 
+##Using Drip with an RVM Installed JRuby
+
+Setting up RVM to automatically use drip with JRuby is pretty easy.  Just create the following after use hook in $rvm_path/hooks/after_use_jruby_drip:
+
+```bash
+#!/usr/bin/env bash
+
+if [[ "${rvm_ruby_string}" =~ "jruby" ]]
+then
+  export JAVACMD=`which drip`
+  export DRIP_INIT_CLASS=org.jruby.main.DripMain
+
+  # settings from: https://github.com/jruby/jruby/wiki/Improving-startup-time
+  export JRUBY_OPTS="-J-XX:+TieredCompilation -J-XX:TieredStopAtLevel=1 -J-noverify" 
+fi
+```
+
+Then make that hook file executable:
+
+    chmod +x $rvm_path/hooks/after_use_jruby_drip
+
+##Using Drip with Standalone JRuby
+
+JRuby can be used as a standalone jar file (no special installation needed).  Just download the latest jar from http://jruby.org/download and then you can run some code like this:
+
+    drip -cp jruby.jar org.jruby.main.DripMain -e 'puts 8 * 8'
+
 ## Performance
 
-JRuby starts up quite a bit faster with Drip.
+```
+# standard jruby-1.7.2 (no drip)
+\time -p rake environment > /dev/null
+real        12.96
+user        27.92
+sys          2.00
 
-    $ drip kill
-    $ time java -cp jruby.jar org.jruby.Main -e 'puts 8 * 8' # 64
-    real    0m1.637s
-    user    0m1.950s
-    sys     0m0.116s
-    $ time drip -cp jruby.jar org.jruby.Main -e 'puts 8 * 8' # 64
-    real    0m0.178s
-    user    0m0.049s
-    sys     0m0.053s
+# jruby-1.7.2 with drip first run (dripmain.rb: "require_relative 'config/application'")
+\time -p rake environment > /dev/null                   
+real         8.78
+user        11.98
+sys          1.48
+ 
+# jruby-1.7.2 with drip subsequent runs (dripmain.rb: "require_relative 'config/application'")
+\time -p rake environment > /dev/null
+real         1.71
+user         0.06
+sys          0.06
+```
 
-The `jruby` script optimizes startup time, but it is still faster with Drip.
+##Additional Resources
 
-    $ drip kill
-    $ time bin/jruby -e 'puts 9 * 9' # 81
-    real    0m0.676s
-    user    0m0.670s
-    sys     0m0.090s
-    $ time bin/jruby -e 'puts 9 * 9' # 81
-    real    0m0.184s
-    user    0m0.057s
-    sys     0m0.059s
+[Guide to using drip with JRuby](https://gist.github.com/4582914)
+
+[Drip Experiments (testing by Charles Nutter)](https://gist.github.com/4156388)
+
+[JRuby Drip Initial Class](https://github.com/jruby/jruby/blob/master/src/org/jruby/main/DripMain.java)
