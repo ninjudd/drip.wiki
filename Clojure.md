@@ -33,7 +33,7 @@ Drip provides a significant speed boost when starting Clojure from the command l
 You can use Drip with [Leiningen](https://github.com/technomancy/leiningen) to
 make tasks faster. Just add the following to your `~/.lein/leinrc` file:
 
-    LEIN_JAVA_CMD=${LEIN_JAVA_CMD:-drip}
+    LEIN_JAVA_CMD=${LEIN_JAVA_CMD-drip}
 
 If you want to temporarily disable or bypass Drip, you can change LEIN_JAVA_CMD 
 for a single command:
