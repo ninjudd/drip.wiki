@@ -6,3 +6,4 @@ Here's how to integrate Drip with your favorite JVM languages. If your language 
 - [Scala](wiki/Scala)
 - [JRuby](wiki/JRuby)
 - [Maven](wiki/Maven)
+- [NetRexx](wiki/NetRexx)
