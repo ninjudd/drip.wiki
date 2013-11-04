@@ -1,4 +1,4 @@
-##Using Drip with a [Standard Installed JRuby](http://jruby.org/getting-started)
+##Using [Drip](https://github.com/flatland/drip )with a [Standard Installed JRuby](http://jruby.org/getting-started)
 
 JRuby's standard launcher honors the JAVACMD environment variable to locate the main Java command.  When we set this environment variable to drip JRuby will automatically use drip (instead of the standard java command). 
 
