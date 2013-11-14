@@ -22,6 +22,8 @@ Now you can run code like this:
 
     bin/jruby -e 'puts 9 * 9'
 
+The JRuby initial class also supports loading more of your environment. If the file `./dripmain.rb` exists, then that file will be loaded into waiting JVM instance. You could load libraries that you don't expect to change frequently here.
+
 ##Using Drip with an RVM Installed JRuby
 
 Setting up RVM to automatically use drip with JRuby is pretty easy.  Just create the following after use hook in $rvm_path/hooks/after_use_jruby_drip:
