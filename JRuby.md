@@ -16,6 +16,7 @@ In JRuby 1.7.1 a custom drip initial class was created [org.jruby.main.DripMain]
 Set the DRIP_INIT_CLASS environment variable:
 
     export DRIP_INIT_CLASS=org.jruby.main.DripMain
+    export DRIP_INIT="" # Needs to be non-null for drip to use it at all!
 
 Now you can run code like this:
 
