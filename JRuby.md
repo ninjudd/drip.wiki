@@ -11,7 +11,7 @@ Or provide a path if drip is not on your PATH:
     export JAVACMD=~/bin/drip
 
 
-In JRuby 1.7.1 a custom drip initial class was created [org.jruby.main.DripMain](https://github.com/jruby/jruby/blob/master/core/src/main/java/org/jruby/main/DripMain.java).  This can be defaulted using the DRIP_INIT_CLASS environment variable.
+In JRuby 1.7.1 a custom drip initial class was created [org.jruby.main.DripMain][dripmain].  This can be defaulted using the DRIP_INIT_CLASS environment variable.
 
 Set the DRIP_INIT_CLASS environment variable:
 
@@ -77,4 +77,7 @@ sys          0.06
 
 [Drip Experiments (testing by Charles Nutter)](https://gist.github.com/4156388)
 
-[JRuby Drip Initial Class](https://github.com/jruby/jruby/blob/master/src/org/jruby/main/DripMain.java)
+[JRuby Drip Initial Class][dripmain]
+
+
+[dripmain]: https://github.com/jruby/jruby/blob/master/core/src/main/java/org/jruby/main/DripMain.java
