@@ -24,6 +24,16 @@ Now you can run code like this:
 
 The JRuby initial class also supports loading more of your environment. If the file `./dripmain.rb` exists, then that file will be loaded into waiting JVM instance. You could load libraries that you don't expect to change frequently here.
 
+An example of this for a project managed by Bundler might look like
+
+```ruby
+require 'rubygems'
+require 'bundler'
+
+# Pick groups as appropriate
+Bundler.require(:default, :test, :development)
+```
+
 ##Using Drip with an RVM Installed JRuby
 
 Setting up RVM to automatically use drip with JRuby is pretty easy.  Just create the following after use hook in $rvm_path/hooks/after_use_jruby_drip:
