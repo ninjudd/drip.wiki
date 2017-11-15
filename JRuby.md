@@ -34,7 +34,7 @@ require 'bundler'
 Bundler.require(:default, :test, :development)
 ```
 
-##Using Drip with an RVM Installed JRuby
+## Using Drip with an RVM-installed JRuby
 
 Setting up RVM to automatically use drip with JRuby is pretty easy.  Just create the following after use hook in $rvm_path/hooks/after_use_jruby_drip:
 
@@ -56,7 +56,7 @@ Then make that hook file executable:
 
     chmod +x $rvm_path/hooks/after_use_jruby_drip
 
-##Using Drip with Standalone JRuby
+## Using Drip with Standalone JRuby
 
 JRuby can be used as a standalone jar file (no special installation needed).  Just download the latest jar from http://jruby.org/download and then you can run some code like this:
 
@@ -84,7 +84,7 @@ user         0.06
 sys          0.06
 ```
 
-##Additional Resources
+## Additional Resources
 
 [Guide to using drip with JRuby](https://gist.github.com/4582914)
 
